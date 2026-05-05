@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Apply — Premium Fan Girls Coaching</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet"/>
+
+<style>
+/* ================================================================
+   PREMIUM FAN GIRLS COACHING — BRAND TOKENS
+   ================================================================ */
+:root {
+  --bg:            #050507;
+  --surface:       #0d0d10;
+  --surface2:      #131318;
+  --surface3:      #1a1a20;
+  --border:        rgba(255,255,255,0.06);
+  --border-h:      rgba(255,100,200,0.28);
+  --border-focus:  rgba(255,79,179,0.65);
+  --text:          #ffffff;
+  --text2:         #c8b8cc;
+  --text3:         #6a5a6e;
+  --accent:        #ff4fb3;
+  --accent-l:      #ff85cc;
+  --accent-bright: #ff66cc;
+  --accent-glow:   rgba(255,79,179,0.22);
+  --accent-dim:    rgba(255,79,179,0.1);
+  --accent-deep:   rgba(255,79,179,0.06);
+  --gold:          #e060a0;
+  --gold-glow:     rgba(224,96,160,0.15);
+  --green:         #4ade80;
+  --green-glow:    rgba(74,222,128,0.12);
+  --r-card:   18px;
+  --r-input:  11px;
+  --r-btn:    11px;
+  --r-pill:   100px;
+  --fw-d: 'Sora', sans-serif;
+  --fw-b: 'DM Sans', sans-serif;
+  --ease: cubic-bezier(0.16,1,0.3,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{height:100%;-webkit-font-smoothing:antialiased}
+body{min-height:100%;background:var(--bg);color:var(--text);font-family:var(--fw-b);font-size:16px;line-height:1.6;overflow-x:hidden;}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+input,textarea,select{font-family:inherit}
+a{color:inherit;text-decoration:none}
+#bgCanvas{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 55% 45% at 20% 10%, rgba(180,30,100,0.18) 0%, transparent 65%),radial-gradient(ellipse 45% 40% at 80% 85%, rgba(140,20,80,0.14) 0%, transparent 65%),radial-gradient(ellipse 30% 30% at 50% 50%, rgba(255,79,179,0.04) 0%, transparent 70%),var(--bg);}
+.grid-overlay{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(255,79,179,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,79,179,0.025) 1px,transparent 1px);background-size:52px 52px;mask-image:radial-gradient(ellipse 100% 80% at 50% 50%,black 10%,transparent 100%);}
+#app{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;}
+.header{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.75rem;border-bottom:1px solid rgba(255,79,179,0.12);backdrop-filter:blur(16px);position:sticky;top:0;z-index:100;background:rgba(5,5,7,0.82);}
+.brand{display:flex;align-items:center;flex-shrink:0;}
+.brand-logo-img{height:38px;width:auto;display:block;filter:drop-shadow(0 0 10px rgba(255,79,179,0.55)) brightness(1.1);image-rendering:auto;}
+.header-right{display:flex;align-items:center;gap:1rem}
+.path-badge{font-family:var(--fw-d);font-size:0.68rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:0.26rem 0.7rem;border-radius:var(--r-pill);background:var(--accent-dim);border:1px solid rgba(255,79,179,0.25);color:var(--accent-l);display:none;}
+.path-badge.visible{display:block}
+.path-badge.agency{background:rgba(224,96,160,0.1);border-color:rgba(224,96,160,0.25);color:#e880c0;}
+.step-counter{font-family:var(--fw-d);font-size:0.7rem;font-weight:600;color:var(--text3);letter-spacing:0.04em;display:none;}
+.step-counter.visible{display:block}
+.step-counter b{color:var(--accent-l)}
+.progress-track{height:2px;background:rgba(255,79,179,0.08);}
+.progress-fill{height:100%;background:linear-gradient(90deg,#c4006e,var(--accent),var(--accent-l));box-shadow:0 0 18px rgba(255,79,179,0.7),0 0 6px rgba(255,133,204,0.5);transition:width 0.55s var(--ease);width:0%;}
+.progress-fill.gold{background:linear-gradient(90deg,#a0006e,var(--gold),#f090c0);box-shadow:0 0 14px rgba(224,96,160,0.6);}
+.main{flex:1;display:flex;align-items:flex-start;justify-content:center;padding:3.5rem 1.5rem 6rem;}
+.container{width:100%;max-width:620px;}
+.screen{display:none}
+.screen.visible{display:block}
+.logo-hero{display:flex;flex-direction:column;align-items:center;margin-bottom:2.25rem;position:relative;isolation:isolate;}
+.logo-hero::before{content:'';position:absolute;width:500px;height:160px;background:radial-gradient(ellipse,rgba(255,79,179,0.14) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;filter:blur(32px);z-index:0;}
+.logo-img{width:100%;max-width:420px;height:auto;display:block;position:relative;z-index:1;filter:drop-shadow(0 0 24px rgba(255,79,179,0.45)) drop-shadow(0 0 48px rgba(255,79,179,0.18)) brightness(1.08) contrast(1.05);}
+#screenEntry{animation:fadeUp 0.6s var(--ease) forwards;}
+.entry-eyebrow{display:inline-flex;align-items:center;gap:0.4rem;font-family:var(--fw-d);font-size:0.68rem;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:var(--accent-l);background:var(--accent-dim);border:1px solid rgba(255,79,179,0.22);border-radius:var(--r-pill);padding:0.3rem 0.85rem;margin-bottom:1.4rem;width:fit-content;}
+.pulse-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent),0 0 16px rgba(255,79,179,0.4);animation:pulse 2s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.75)}}
+.entry-headline{font-family:var(--fw-d);font-weight:800;font-size:clamp(1.75rem,4.5vw,2.7rem);line-height:1.15;letter-spacing:-0.03em;color:var(--text);margin-bottom:1rem;}
+.entry-headline em{font-style:normal;background:linear-gradient(100deg,var(--accent),var(--accent-l),#ffb0e0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-shadow:none;}
+.entry-sub{font-size:1rem;font-weight:300;color:var(--text2);max-width:460px;margin-bottom:2.75rem;}
+.path-cards{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:2rem;}
+.path-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:1.75rem 1.5rem;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r-card);cursor:pointer;outline:none;text-align:left;transition:border-color 0.28s var(--ease),transform 0.28s var(--ease),box-shadow 0.28s var(--ease),background 0.28s var(--ease);overflow:hidden;}
+.path-card::after{content:'';position:absolute;inset:-1px;border-radius:var(--r-card);background:radial-gradient(ellipse 80% 60% at 50% 110%,var(--accent-glow),transparent);opacity:0;transition:opacity 0.28s var(--ease);pointer-events:none;}
+.path-card.agency-card::after{background:radial-gradient(ellipse 80% 60% at 50% 110%,var(--gold-glow),transparent);}
+.path-card:hover,.path-card:focus-visible{border-color:rgba(255,79,179,0.35);transform:translateY(-3px);background:var(--surface2);box-shadow:0 12px 40px rgba(0,0,0,0.5),0 0 0 1px rgba(255,79,179,0.2),0 0 30px rgba(255,79,179,0.08);}
+.path-card.agency-card:hover,.path-card.agency-card:focus-visible{border-color:rgba(224,96,160,0.35);box-shadow:0 12px 40px rgba(0,0,0,0.5),0 0 0 1px rgba(224,96,160,0.2);}
+.path-card:hover::after,.path-card:focus-visible::after{opacity:1}
+.path-card:active{transform:translateY(0) scale(0.985)}
+.path-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.agency-card:focus-visible{outline-color:var(--gold)}
+.card-icon-wrap{width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,rgba(255,79,179,0.18),rgba(255,133,204,0.08));border:1px solid rgba(255,79,179,0.22);display:flex;align-items:center;justify-content:center;margin-bottom:1.1rem;transition:transform 0.28s var(--ease);}
+.path-card.agency-card .card-icon-wrap{background:linear-gradient(135deg,rgba(224,96,160,0.18),rgba(240,144,192,0.08));border-color:rgba(224,96,160,0.22);}
+.path-card:hover .card-icon-wrap{transform:scale(1.07) rotate(-4deg)}
+.card-icon-wrap svg{width:21px;height:21px;stroke:var(--accent-l);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.path-card.agency-card .card-icon-wrap svg{stroke:var(--gold)}
+.card-title{font-family:var(--fw-d);font-weight:700;font-size:1.05rem;letter-spacing:-0.02em;color:var(--text);margin-bottom:0.4rem;}
+.card-desc{font-size:0.85rem;font-weight:300;color:var(--text2);line-height:1.5;flex:1;margin-bottom:1.4rem;}
+.card-cta{display:flex;align-items:center;gap:0.35rem;font-family:var(--fw-d);font-size:0.78rem;font-weight:600;color:var(--accent-l);}
+.path-card.agency-card .card-cta{color:#e880c0}
+.card-cta svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform 0.18s var(--ease);}
+.path-card:hover .card-cta svg{transform:translateX(4px)}
+.entry-note{font-size:0.75rem;color:var(--text3);text-align:center;padding-top:1rem;border-top:1px solid rgba(255,79,179,0.08);}
+#screenFunnel{animation:fadeUp 0.5s var(--ease) forwards}
+.step-wrap{position:relative;min-height:400px}
+.funnel-step{display:none;animation:stepIn 0.42s var(--ease) forwards}
+.funnel-step.active{display:block}
+.funnel-step.exit{animation:stepOut 0.22s var(--ease) forwards !important}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes stepIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes stepOut{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-16px)}}
+.step-eyebrow{display:inline-flex;align-items:center;gap:0.38rem;font-family:var(--fw-d);font-size:0.67rem;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:var(--accent-l);background:var(--accent-dim);border:1px solid rgba(255,79,179,0.2);border-radius:var(--r-pill);padding:0.28rem 0.75rem;margin-bottom:1.35rem;width:fit-content;}
+.step-eyebrow.gold{color:#e880c0;background:rgba(224,96,160,0.1);border-color:rgba(224,96,160,0.2);}
+.step-heading{font-family:var(--fw-d);font-weight:700;font-size:clamp(1.4rem,3.2vw,1.85rem);line-height:1.22;letter-spacing:-0.025em;color:var(--text);margin-bottom:0.65rem;}
+.step-heading em{font-style:normal;background:linear-gradient(100deg,var(--accent),var(--accent-l),#ffb8e0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.step-heading em.gold-em{background:linear-gradient(100deg,#e060a0,#f090c0,#ffb0d8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.step-hint{font-size:0.9rem;font-weight:300;color:var(--text2);margin-bottom:2rem;max-width:500px;line-height:1.6;}
+.fg{display:flex;flex-direction:column;gap:0.4rem;margin-bottom:1.1rem}
+.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.1rem}
+.fg-row .fg{margin-bottom:0}
+.lbl{font-family:var(--fw-d);font-size:0.72rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:var(--text2);}
+.lbl span{color:var(--accent-l);margin-left:2px}
+.inp,.sel,.ta{width:100%;padding:0.85rem 1.05rem;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r-input);color:var(--text);font-size:0.95rem;font-weight:400;transition:border-color 0.24s,box-shadow 0.24s,background 0.24s;outline:none;-webkit-appearance:none;appearance:none;}
+.inp::placeholder,.ta::placeholder{color:var(--text3)}
+.inp:focus,.sel:focus,.ta:focus{border-color:var(--border-focus);box-shadow:0 0 0 3px rgba(255,79,179,0.12),0 0 16px rgba(255,79,179,0.06);background:var(--surface2);}
+.inp.error,.sel.error,.ta.error{border-color:rgba(255,80,80,0.5);box-shadow:0 0 0 3px rgba(255,80,80,0.08);}
+.err-msg{font-size:0.75rem;color:#ff6060;margin-top:0.25rem;display:none}
+.err-msg.show{display:block}
+.sel{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23c8b8cc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;padding-right:2.5rem;cursor:pointer;}
+.sel option{background:#0d0d10}
+.ta{resize:vertical;min-height:100px;line-height:1.6}
+.inp-pfx-wrap{display:flex;align-items:stretch;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r-input);overflow:hidden;transition:border-color 0.24s,box-shadow 0.24s;}
+.inp-pfx-wrap:focus-within{border-color:var(--border-focus);box-shadow:0 0 0 3px rgba(255,79,179,0.12);}
+.inp-pfx{display:flex;align-items:center;padding:0 0.8rem;background:rgba(255,79,179,0.04);border-right:1px solid rgba(255,79,179,0.1);font-size:0.82rem;color:var(--text3);white-space:nowrap;flex-shrink:0;}
+.inp-pfx-wrap .inp{border:none;border-radius:0;background:transparent}
+.inp-pfx-wrap .inp:focus{border:none;box-shadow:none;background:transparent}
+.inp-meta{display:flex;justify-content:flex-end;font-size:0.7rem;color:var(--text3);margin-top:0.25rem}
+.chips{display:flex;flex-wrap:wrap;gap:0.55rem;margin-bottom:1.2rem}
+.chip{padding:0.5rem 1rem;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r-pill);font-size:0.85rem;font-weight:500;color:var(--text2);cursor:pointer;transition:all 0.2s var(--ease);outline:none;}
+.chip:hover{border-color:rgba(255,79,179,0.28);color:var(--text);background:var(--surface2)}
+.chip.selected{border-color:var(--accent);background:var(--accent-dim);color:var(--accent-l);box-shadow:0 0 0 1px rgba(255,79,179,0.18),0 0 12px rgba(255,79,179,0.1);}
+.chip.gold-chip.selected{border-color:var(--gold);background:var(--gold-glow);color:#e880c0;box-shadow:0 0 0 1px rgba(224,96,160,0.18);}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.opt-list{display:flex;flex-direction:column;gap:0.6rem;margin-bottom:1.5rem}
+.opt-row{display:flex;align-items:center;gap:1rem;padding:0.95rem 1.1rem;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r-input);cursor:pointer;outline:none;transition:all 0.22s var(--ease);text-align:left;}
+.opt-row:hover,.opt-row:focus-visible{border-color:rgba(255,79,179,0.28);background:var(--surface2);transform:translateX(3px);}
+.opt-row:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.opt-row.selected{border-color:var(--accent);background:var(--accent-dim);transform:translateX(3px);box-shadow:0 0 0 1px rgba(255,79,179,0.15),0 4px 20px rgba(255,79,179,0.08);}
+.opt-row.gold-opt.selected{border-color:var(--gold);background:var(--gold-glow);box-shadow:0 0 0 1px rgba(224,96,160,0.15);}
+.opt-row:active{transform:translateX(1px) scale(0.99)}
+.opt-key{flex-shrink:0;width:26px;height:26px;border-radius:7px;background:var(--surface2);border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;font-family:var(--fw-d);font-size:0.68rem;font-weight:700;color:var(--text3);transition:all 0.22s var(--ease);}
+.opt-row.selected .opt-key{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 0 10px rgba(255,79,179,0.4);}
+.opt-row.gold-opt.selected .opt-key{background:var(--gold);border-color:var(--gold);color:#fff;}
+.opt-label{font-size:0.92rem;color:var(--text);flex:1;font-weight:400}
+.opt-sub{font-size:0.78rem;color:var(--text2);display:block;margin-top:0.1rem}
+.opt-check{flex-shrink:0;opacity:0;transition:opacity 0.2s}
+.opt-row.selected .opt-check{opacity:1}
+.opt-check svg{width:17px;height:17px;stroke:var(--accent-l);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.gold-opt.selected .opt-check svg{stroke:#e880c0}
+.range-wrap{margin-bottom:1.5rem}
+.range-labels{display:flex;justify-content:space-between;font-size:0.72rem;color:var(--text3);margin-top:0.5rem}
+.slider{width:100%;height:4px;border-radius:2px;background:var(--surface2);outline:none;cursor:pointer;-webkit-appearance:none;appearance:none;}
+.slider::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px rgba(255,79,179,0.55);cursor:pointer;transition:transform 0.15s;}
+.slider::-webkit-slider-thumb:hover{transform:scale(1.15)}
+.slider-val{font-family:var(--fw-d);font-weight:700;font-size:1.1rem;color:var(--accent-l);text-align:center;margin-bottom:0.5rem;}
+.conditional-block{background:var(--surface2);border:1px solid rgba(255,79,179,0.1);border-radius:var(--r-card);padding:1.25rem;margin-bottom:1.2rem;display:none;}
+.conditional-block.show{display:block;animation:fadeUp 0.35s var(--ease) forwards;}
+.conditional-label{font-family:var(--fw-d);font-size:0.68rem;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--accent-l);margin-bottom:0.75rem;display:flex;align-items:center;gap:0.4rem;}
+.conditional-label.gold{color:#e880c0}
+.cond-dot{width:5px;height:5px;border-radius:50%;background:var(--accent);flex-shrink:0}
+.cond-dot.gold{background:var(--gold)}
+.review-card{background:var(--surface);border:1px solid rgba(255,79,179,0.1);border-radius:var(--r-card);overflow:hidden;margin-bottom:1.25rem;}
+.review-section{padding:1.1rem 1.25rem;border-bottom:1px solid rgba(255,79,179,0.07);}
+.review-section:last-child{border-bottom:none}
+.review-section-title{font-family:var(--fw-d);font-size:0.68rem;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--text3);margin-bottom:0.85rem;display:flex;align-items:center;justify-content:space-between;}
+.review-edit-btn{font-family:var(--fw-d);font-size:0.68rem;font-weight:600;color:var(--accent-l);letter-spacing:0.02em;cursor:pointer;transition:opacity 0.2s;}
+.review-edit-btn:hover{opacity:0.7}
+.review-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.6rem}
+.review-key{font-size:0.75rem;color:var(--text3);margin-bottom:0.15rem}
+.review-val{font-size:0.88rem;color:var(--text);font-weight:500}
+.nav-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:2.25rem;padding-top:1.5rem;border-top:1px solid rgba(255,79,179,0.08);}
+.btn-back{display:flex;align-items:center;gap:0.4rem;font-family:var(--fw-d);font-size:0.8rem;font-weight:600;color:var(--text3);padding:0.72rem 1.1rem;border-radius:var(--r-btn);border:1.5px solid rgba(255,255,255,0.07);background:transparent;transition:color 0.22s,border-color 0.22s,background 0.22s;}
+.btn-back:hover{color:var(--text2);border-color:rgba(255,79,179,0.2);background:var(--surface);}
+.btn-back svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn-next{display:flex;align-items:center;gap:0.5rem;font-family:var(--fw-d);font-size:0.88rem;font-weight:700;color:#fff;padding:0.88rem 1.75rem;border-radius:var(--r-btn);background:linear-gradient(135deg,#d4006e,var(--accent),var(--accent-l));box-shadow:0 4px 24px rgba(255,79,179,0.45),0 1px 0 rgba(255,255,255,0.12) inset,0 0 0 1px rgba(255,133,204,0.2) inset;letter-spacing:0.01em;transition:transform 0.22s var(--ease),box-shadow 0.22s var(--ease),opacity 0.2s;}
+.btn-next:hover{transform:translateY(-2px);box-shadow:0 8px 36px rgba(255,79,179,0.6),0 1px 0 rgba(255,255,255,0.15) inset,0 0 40px rgba(255,79,179,0.2);}
+.btn-next:active{transform:translateY(0) scale(0.98)}
+.btn-next:disabled{opacity:0.35;cursor:not-allowed;transform:none;pointer-events:none;box-shadow:none;}
+.btn-next svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.btn-next.gold-btn{background:linear-gradient(135deg,#a0005a,#c0206e,#e060a0);box-shadow:0 4px 24px rgba(224,96,160,0.45),0 1px 0 rgba(255,255,255,0.1) inset;}
+.btn-next.gold-btn:hover{box-shadow:0 8px 36px rgba(224,96,160,0.6),0 1px 0 rgba(255,255,255,0.15) inset;}
+.step-dots{display:flex;align-items:center;gap:0.32rem}
+.sdot{width:6px;height:6px;border-radius:3px;background:var(--surface3);transition:all 0.35s var(--ease);}
+.sdot.done{background:var(--accent);opacity:0.45;width:10px}
+.sdot.active{background:var(--accent-l);width:20px;box-shadow:0 0 10px var(--accent),0 0 20px rgba(255,79,179,0.3);}
+.sdot.gold.done{background:var(--gold);opacity:0.45}
+.sdot.gold.active{background:var(--gold);box-shadow:0 0 10px var(--gold)}
+#screenSuccess{animation:fadeUp 0.65s var(--ease) forwards;text-align:center;display:none;}
+#screenSuccess.visible{display:block}
+.success-ring{width:90px;height:90px;border-radius:50%;background:rgba(255,79,179,0.08);border:1.5px solid rgba(255,79,179,0.35);display:flex;align-items:center;justify-content:center;margin:0 auto 2rem;position:relative;}
+.success-ring::before{content:'';position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(circle,rgba(255,79,179,0.12),transparent 70%);}
+.success-ring::after{content:'';position:absolute;inset:-28px;border-radius:50%;background:radial-gradient(circle,rgba(255,79,179,0.06),transparent 70%);}
+.success-ring svg{width:38px;height:38px;stroke:var(--accent-l);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;position:relative;z-index:1;}
+.success-h{font-family:var(--fw-d);font-weight:800;font-size:clamp(1.7rem,4vw,2.4rem);letter-spacing:-0.025em;color:var(--text);margin-bottom:0.8rem;}
+.success-p{font-size:1rem;font-weight:300;color:var(--text2);max-width:420px;margin:0 auto 2.25rem;line-height:1.7;}
+.success-chips{display:flex;gap:0.6rem;flex-wrap:wrap;justify-content:center;margin-bottom:3rem;}
+.s-chip{font-family:var(--fw-d);font-size:0.72rem;font-weight:600;color:var(--accent-l);background:var(--accent-dim);border:1px solid rgba(255,79,179,0.2);border-radius:var(--r-pill);padding:0.28rem 0.9rem;}
+.btn-home{display:inline-flex;align-items:center;gap:0.5rem;font-family:var(--fw-d);font-size:0.88rem;font-weight:700;color:#fff;padding:0.9rem 2rem;border-radius:var(--r-btn);background:linear-gradient(135deg,#d4006e,var(--accent),var(--accent-l));box-shadow:0 4px 24px rgba(255,79,179,0.45);cursor:pointer;border:none;transition:transform 0.22s var(--ease),box-shadow 0.22s var(--ease);}
+.btn-home:hover{transform:translateY(-2px);box-shadow:0 8px 36px rgba(255,79,179,0.6);}
+.btn-home svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:540px){.path-cards{grid-template-columns:1fr}.fg-row{grid-template-columns:1fr}.review-grid{grid-template-columns:1fr}.nav-row{flex-direction:column-reverse;align-items:stretch}.btn-back,.btn-next{justify-content:center}.main{padding:2rem 1rem 5rem}.logo-img{max-width:300px}}
+.vsl-section{width:100%;}
+.vsl-outer{position:relative;border-radius:16px;padding:2px;background:linear-gradient(135deg,var(--vsl-border,rgba(255,79,179,0.55)),rgba(255,255,255,0.05) 40%,var(--vsl-border,rgba(255,79,179,0.55)));box-shadow:0 0 0 1px rgba(255,255,255,0.04),0 0 40px var(--vsl-glow,rgba(255,79,179,0.25)),0 0 80px var(--vsl-glow,rgba(255,79,179,0.12)),0 24px 60px rgba(0,0,0,0.6);margin-bottom:1.25rem;overflow:hidden;}
+.vsl-corner{position:absolute;width:18px;height:18px;z-index:3;pointer-events:none;}
+.vsl-corner-tl{top:6px;left:6px;border-top:2px solid var(--vsl-border,rgba(255,79,179,0.9));border-left:2px solid var(--vsl-border,rgba(255,79,179,0.9));border-radius:3px 0 0 0}
+.vsl-corner-tr{top:6px;right:6px;border-top:2px solid var(--vsl-border,rgba(255,79,179,0.9));border-right:2px solid var(--vsl-border,rgba(255,79,179,0.9));border-radius:0 3px 0 0}
+.vsl-corner-bl{bottom:6px;left:6px;border-bottom:2px solid var(--vsl-border,rgba(255,79,179,0.9));border-left:2px solid var(--vsl-border,rgba(255,79,179,0.9));border-radius:0 0 0 3px}
+.vsl-corner-br{bottom:6px;right:6px;border-bottom:2px solid var(--vsl-border,rgba(255,79,179,0.9));border-right:2px solid var(--vsl-border,rgba(255,79,179,0.9));border-radius:0 0 3px 0}
+.vsl-frame{position:relative;width:100%;aspect-ratio:16/9;background:#050507;border-radius:14px;overflow:hidden;}
+.vsl-frame iframe,.vsl-frame video{position:absolute;inset:0;width:100%;height:100%;border:none;border-radius:14px;display:block;}
+.vsl-scanline{position:absolute;inset:0;border-radius:16px;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,0.07) 3px,rgba(0,0,0,0.07) 4px);pointer-events:none;z-index:2;}
+.vsl-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;background:linear-gradient(145deg,#0d0d12 0%,#0a0a0f 40%,rgba(255,79,179,0.04) 100%);}
+.vsl-play-ring{width:72px;height:72px;border-radius:50%;background:rgba(255,79,179,0.1);border:2px solid rgba(255,79,179,0.45);display:flex;align-items:center;justify-content:center;color:var(--accent-l);box-shadow:0 0 28px rgba(255,79,179,0.25),0 0 60px rgba(255,79,179,0.08);transition:transform 0.22s var(--ease),box-shadow 0.22s var(--ease),background 0.22s;}
+.vsl-placeholder:hover .vsl-play-ring{transform:scale(1.08);background:rgba(255,79,179,0.18);box-shadow:0 0 40px rgba(255,79,179,0.4),0 0 80px rgba(255,79,179,0.12);}
+.vsl-play-ring svg{width:24px;height:24px;margin-left:3px}
+.vsl-placeholder-label{font-family:var(--fw-d);font-weight:600;font-size:0.9rem;color:var(--text2);letter-spacing:0.02em;}
+.vsl-placeholder-sub{font-size:0.75rem;font-weight:300;color:var(--text3);max-width:260px;text-align:center;line-height:1.5;}
+.vsl-trust-bar{display:flex;align-items:center;justify-content:center;gap:0.75rem;flex-wrap:wrap;padding:0.9rem 1rem;background:var(--surface);border:1px solid rgba(255,79,179,0.1);border-radius:10px;margin-bottom:2.5rem;}
+.vsl-trust-item{display:flex;align-items:center;gap:0.4rem;font-family:var(--fw-d);font-size:0.72rem;font-weight:600;color:var(--text2);letter-spacing:0.02em;white-space:nowrap;}
+.vsl-trust-item svg{width:13px;height:13px;stroke:var(--accent-l);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;}
+.vsl-trust-divider{width:1px;height:16px;background:rgba(255,79,179,0.2);flex-shrink:0;}
+.testi-header{margin-bottom:1.75rem;}
+.testi-eyebrow{display:inline-flex;align-items:center;font-family:var(--fw-d);font-size:0.67rem;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:var(--accent-l);background:var(--accent-dim);border:1px solid rgba(255,79,179,0.2);border-radius:var(--r-pill);padding:0.26rem 0.75rem;margin-bottom:0.9rem;}
+.testi-heading{font-family:var(--fw-d);font-weight:700;font-size:clamp(1.25rem,2.8vw,1.65rem);line-height:1.22;letter-spacing:-0.022em;color:var(--text);margin-bottom:0.5rem;}
+.testi-heading em{font-style:normal;background:linear-gradient(100deg,var(--accent),var(--accent-l));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.testi-sub{font-size:0.88rem;font-weight:300;color:var(--text2);line-height:1.6;}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:0.5rem;}
+.testi-card{display:flex;flex-direction:column;gap:0;background:var(--surface);border:1.5px solid rgba(255,255,255,0.06);border-radius:14px;overflow:hidden;transition:transform 0.25s var(--ease),box-shadow 0.25s var(--ease),border-color 0.25s;}
+.testi-card:hover{transform:translateY(-4px);border-color:var(--tc-border,rgba(255,79,179,0.4));box-shadow:0 12px 36px rgba(0,0,0,0.45),0 0 0 1px var(--tc-border,rgba(255,79,179,0.2)),0 0 30px var(--tc-glow,rgba(255,79,179,0.06));}
+.testi-frame{position:relative;width:100%;aspect-ratio:9/16;background:var(--surface2);overflow:hidden;}
+.testi-frame iframe,.testi-frame video{position:absolute;inset:0;width:100%;height:100%;border:none;display:block;}
+.testi-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(170deg,#0d0d14 0%,#0a0a0f 50%,rgba(255,79,179,0.05) 100%);}
+.testi-play{width:48px;height:48px;border-radius:50%;background:rgba(255,79,179,0.1);border:1.5px solid rgba(255,79,179,0.4);display:flex;align-items:center;justify-content:center;color:var(--accent-l);transition:transform 0.2s var(--ease),background 0.2s;}
+.testi-card:hover .testi-play{transform:scale(1.12);background:rgba(255,79,179,0.2);}
+.testi-play svg{width:16px;height:16px;margin-left:2px}
+.vid-play-btn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:rgba(255,79,179,0.22);border:2px solid rgba(255,79,179,0.7);display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer;z-index:5;transition:transform 0.22s var(--ease),background 0.22s,opacity 0.25s;backdrop-filter:blur(6px);box-shadow:0 0 28px rgba(255,79,179,0.45),0 0 60px rgba(255,79,179,0.18);}
+.vid-play-btn:hover{transform:translate(-50%,-50%) scale(1.1);background:rgba(255,79,179,0.35);box-shadow:0 0 40px rgba(255,79,179,0.6);}
+.vid-play-btn svg{width:20px;height:20px;margin-left:3px;fill:currentColor}
+.testi-frame[data-locked="1"][data-playing="1"] .vid-play-btn{opacity:0.55}
+.testi-frame[data-locked="1"][data-playing="1"]:hover .vid-play-btn{opacity:1}
+.testi-meta{display:flex;align-items:flex-start;gap:0.65rem;padding:0.9rem 0.85rem 1rem;border-top:1px solid rgba(255,79,179,0.08);}
+.testi-num{font-family:var(--fw-d);font-size:0.68rem;font-weight:700;color:var(--accent-l);background:var(--accent-dim);border:1px solid rgba(255,79,179,0.2);border-radius:6px;padding:0.18rem 0.45rem;flex-shrink:0;letter-spacing:0.04em;margin-top:1px;}
+.testi-copy{display:flex;flex-direction:column;gap:0.2rem;}
+.testi-title{font-family:var(--fw-d);font-weight:600;font-size:0.82rem;color:var(--text);line-height:1.3;letter-spacing:-0.01em;}
+.testi-caption{font-size:0.75rem;font-weight:300;color:var(--text2);line-height:1.5;}
+.funnel-step[data-vsl-step="true"] ~ * .container,.vsl-step-active .container{max-width:720px;}
+@media(max-width:680px){.testi-grid{grid-template-columns:1fr}.testi-frame{aspect-ratio:16/9}}
+@media(max-width:480px){.vsl-trust-bar{gap:0.5rem}.vsl-trust-divider{display:none}.vsl-trust-item{font-size:0.68rem}}
+.reviews-section{position:relative;z-index:1;width:100%;padding:5rem 1.5rem 6rem;background:linear-gradient(180deg, transparent 0%, rgba(255,79,179,0.03) 30%, transparent 100%),var(--bg);border-top:1px solid rgba(255,79,179,0.1);overflow:hidden;}
+.reviews-section::before{content:'';position:absolute;width:800px;height:400px;background:radial-gradient(ellipse, rgba(255,79,179,0.07) 0%, transparent 70%);top:0;left:50%;transform:translateX(-50%);pointer-events:none;filter:blur(60px);}
+.reviews-inner{position:relative;z-index:1;max-width:1100px;margin:0 auto;}
+.reviews-header{text-align:center;margin-bottom:3rem;}
+.reviews-eyebrow{display:inline-flex;align-items:center;gap:0.4rem;font-family:var(--fw-d);font-size:0.68rem;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:var(--accent-l);background:var(--accent-dim);border:1px solid rgba(255,79,179,0.22);border-radius:var(--r-pill);padding:0.3rem 0.85rem;margin-bottom:1.25rem;}
+.rev-eyebrow-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);animation:pulse 2s ease-in-out infinite;}
+.reviews-headline{font-family:var(--fw-d);font-weight:800;font-size:clamp(1.75rem,3.5vw,2.6rem);letter-spacing:-0.03em;color:var(--text);margin-bottom:0.75rem;}
+.reviews-subhead{font-size:1rem;font-weight:300;color:var(--text2);max-width:500px;margin:0 auto 1.75rem;line-height:1.65;}
+.reviews-count-bar{display:inline-flex;align-items:center;gap:1.25rem;flex-wrap:wrap;justify-content:center;background:var(--surface);border:1px solid rgba(255,79,179,0.14);border-radius:var(--r-pill);padding:0.65rem 1.5rem;}
+.rcb-item{font-family:var(--fw-d);font-size:0.8rem;font-weight:500;color:var(--text2);display:flex;align-items:center;gap:0.35rem;}
+.rcb-item strong{color:var(--text);font-weight:700;}
+.rcb-stars{color:var(--accent);font-size:0.75rem;letter-spacing:0.05em;}
+.rcb-sep{width:1px;height:18px;background:rgba(255,79,179,0.18);flex-shrink:0;}
+.rev-grid{columns:3;column-gap:1rem;}
+.rev-card{break-inside:avoid;display:inline-block;width:100%;background:var(--surface);border:1.5px solid var(--border);border-radius:16px;padding:1.25rem 1.35rem;margin-bottom:1rem;transition:border-color 0.26s var(--ease),transform 0.26s var(--ease),box-shadow 0.26s var(--ease);position:relative;overflow:hidden;}
+.rev-card::before{content:'';position:absolute;inset:0;border-radius:16px;background:radial-gradient(ellipse 80% 60% at 50% 120%, rgba(255,79,179,0.06), transparent);opacity:0;transition:opacity 0.26s;pointer-events:none;}
+.rev-card:hover{border-color:rgba(255,79,179,0.3);transform:translateY(-3px);box-shadow:0 10px 32px rgba(0,0,0,0.4),0 0 0 1px rgba(255,79,179,0.12),0 0 24px rgba(255,79,179,0.05);}
+.rev-card:hover::before{opacity:1}
+.rev-card-top{display:flex;align-items:flex-start;gap:0.75rem;margin-bottom:0.85rem;}
+.rev-avatar{flex-shrink:0;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg, rgba(255,79,179,0.25), rgba(255,133,204,0.15));border:1.5px solid rgba(255,79,179,0.3);display:flex;align-items:center;justify-content:center;font-family:var(--fw-d);font-size:0.72rem;font-weight:700;color:var(--accent-l);letter-spacing:0.02em;}
+.rev-meta{display:flex;flex-direction:column;gap:0.2rem;flex:1;}
+.rev-username{font-family:var(--fw-d);font-weight:600;font-size:0.82rem;color:var(--text);letter-spacing:-0.01em;}
+.rev-tag{font-size:0.68rem;font-weight:500;color:var(--accent-l);background:var(--accent-dim);border:1px solid rgba(255,79,179,0.18);border-radius:var(--r-pill);padding:0.1rem 0.5rem;width:fit-content;letter-spacing:0.02em;}
+.rev-stars{display:flex;align-items:center;gap:1px;flex-shrink:0;}
+.rev-stars svg{width:11px;height:11px;fill:var(--accent);}
+.rev-text{font-size:0.84rem;font-weight:300;color:var(--text2);line-height:1.65;font-style:italic;}
+@media(max-width:900px){.rev-grid{columns:2}}
+@media(max-width:560px){.rev-grid{columns:1}.reviews-section{padding:3.5rem 1rem 4rem}.reviews-count-bar{gap:0.75rem;padding:0.6rem 1rem}}
+.agency-reviews-section{margin-top:3rem;padding-top:3rem;border-top:1px solid rgba(255,79,179,0.12);position:relative;}
+.agency-reviews-section::before{content:'';position:absolute;top:-1px;left:50%;transform:translateX(-50%);width:600px;height:280px;background:radial-gradient(ellipse,rgba(255,79,179,0.06) 0%,transparent 70%);pointer-events:none;filter:blur(50px);z-index:0;}
+@media(max-width:820px){.rev-grid{columns:2}}
+@media(max-width:500px){.rev-grid{columns:1}.reviews-count-bar{gap:0.55rem;padding:0.5rem 0.85rem}}
+</style>
+</head>
+<body>
+<div id="bgCanvas" aria-hidden="true"></div>
+<div class="grid-overlay" aria-hidden="true"></div>
+<div id="app">
+  <header class="header">
+    <div class="brand">
+      <img class="brand-logo-img" src="pfg-logo.png" alt="Premium Fan Girls Coaching"/>
+    </div>
+    <div class="step-dots" id="headerDots" aria-hidden="true"></div>
+    <div class="header-right">
+      <span class="path-badge" id="pathBadge">Creator</span>
+      <span class="step-counter" id="stepCounter">Step <b id="stepNumDisplay">1</b> of <b id="stepTotalDisplay">5</b></span>
+    </div>
+  </header>
+  <div class="progress-track" role="progressbar" aria-label="Application progress">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+  <main class="main">
+    <div class="container">
+      <div id="screenEntry" class="screen visible">
+        <div class="logo-hero">
+          <img class="logo-img" src="pfg-logo.png" alt="Premium Fan Girls Coaching" aria-label="Premium Fan Girls Coaching logo"/>
+        </div>
+        <div class="entry-eyebrow">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          Now Accepting Applications
+        </div>
+        <h1 class="entry-headline">
+          You're one step away<br/>from <em>changing everything</em>
+        </h1>
+        <p class="entry-sub">
+          Choose the path that best describes you to begin your application. Takes less than 5 minutes.
+        </p>
+        <div class="path-cards">
+          <button class="path-card" id="btnCreator" aria-label="Apply as a Creator">
+            <div class="card-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            </div>
+            <span class="card-title">I'm a Creator</span>
+            <span class="card-desc">You create content and want to grow your audience, revenue, and brand.</span>
+            <span class="card-cta">
+              Apply now
+              <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </button>
+          <button class="path-card agency-card" id="btnAgency" aria-label="Apply as an Agency Builder">
+            <div class="card-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+            </div>
+            <span class="card-title">I Want to Build an Agency</span>
+            <span class="card-desc">You manage or want to manage creators and scale an OFM operation.</span>
+            <span class="card-cta">
+              Apply now
+              <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </button>
+        </div>
+        <p class="entry-note">All applications are reviewed personally. No spam, ever.</p>
+      </div>
+      <div id="screenFunnel" class="screen">
+        <div class="step-wrap" id="stepWrap"></div>
+      </div>
+      <div id="screenSuccess" class="screen">
+        <div class="success-ring" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h2 class="success-h">Application received!</h2>
+        <p class="success-p">
+          Thanks for applying to Premium Fan Girls Coaching. Every submission is reviewed personally. We'll be in touch within 48 hours if you're the right fit.
+        </p>
+        <div class="success-chips">
+          <span class="s-chip">Check your inbox</span>
+          <span class="s-chip">Response within 48 hrs</span>
+          <span class="s-chip">No spam, ever</span>
+        </div>
+        <button class="btn-home" id="btnRestart" type="button">
+          Back to start
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </main>
+</div>
+<script>
+const PFG_PLAY_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="5,3 19,12 5,21"/></svg>';
+const PFG_PAUSE_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+function pfgLockVideo(btn){const frame=btn.parentElement;const v=frame.querySelector('video');if(!v)return;if(v.paused||v.ended){v.muted=false;v.volume=1;const p=v.play();if(p&&p.catch)p.catch(()=>{});frame.dataset.locked='1';frame.dataset.playing='1';btn.setAttribute('aria-label','Pause');btn.innerHTML=PFG_PAUSE_SVG;}else{v.pause();frame.dataset.playing='0';btn.setAttribute('aria-label','Play with sound');btn.innerHTML=PFG_PLAY_SVG;}}
+const state={path:null,currentStep:0,answers:{}};
+const CREATOR_STEPS=[
+{id:'creator-vsl',eyebrow:'Step 1 of 5 — Framework Overview',heading:'Watch the <em>framework breakdown</em>',hint:'See how the Premium Fan Girls Coaching creator framework is structured, how it works, and what results are possible for you.',fields:[{type:'vsl',path:'creator'}]},
+{id:'creator-social',eyebrow:'Step 2 of 5 — Social Presence',heading:'Where do you <em>show up</em> online?',hint:'Select every platform you actively use. We\'ll tailor our approach to where you already have traction.',fields:[
+{type:'chips',name:'platforms',label:'Active platforms',required:true,options:['OnlyFans','Fansly','Instagram','TikTok','Twitter/X','Reddit','YouTube','Other']},
+{type:'opts',name:'followerRange',label:'Your largest audience size (any platform)',required:true,options:[
+{key:'A',val:'under-1k',label:'Under 1,000',sub:'Just getting started'},
+{key:'B',val:'1k-10k',label:'1,000 — 10,000',sub:'Early traction'},
+{key:'C',val:'10k-100k',label:'10,000 — 100,000',sub:'Growing presence'},
+{key:'D',val:'100k-plus',label:'100,000+',sub:'Established creator'}]},
+{type:'prefixText',name:'ofHandle',label:'OnlyFans / Fansly username (optional)',prefix:'@',placeholder:'yourusername',required:false},
+{type:'prefixText',name:'igHandle',label:'Instagram username (optional)',prefix:'instagram.com/',placeholder:'yourusername',required:false}]},
+{id:'creator-content',eyebrow:'Step 3 of 5 — Content & Experience',heading:'Your content <em>experience level</em>',hint:'No right or wrong answer here. This just helps us know where to start with you.',fields:[
+{type:'opts',name:'experienceLevel',label:'How long have you been creating paid content?',required:true,options:[
+{key:'A',val:'beginner',label:'Beginner',sub:'Less than 6 months or haven\'t started'},
+{key:'B',val:'intermediate',label:'Intermediate',sub:'6 months — 2 years'},
+{key:'C',val:'experienced',label:'Experienced',sub:'2+ years and making consistent revenue'}],
+conditional:{triggerVals:['beginner'],blockId:'condBeginner',label:'→ Since you\'re new, tell us...',fields:[
+{type:'opts',name:'beginnerReason',label:'What\'s held you back from starting?',required:false,options:[
+{key:'A',val:'confidence',label:'Confidence / not sure where to start'},
+{key:'B',val:'privacy',label:'Privacy concerns'},
+{key:'C',val:'technical',label:'Technical setup'},
+{key:'D',val:'time',label:'Time / consistency'}]}]}},
+{type:'chips',name:'contentTypes',label:'What type of content do you create?',required:true,options:['Photos','Videos','Livestreams','Chatting / PPV','Cosplay','Fitness','Lifestyle','Other']},
+{type:'opts',name:'comfortLevel',label:'Comfort level with explicit content',required:true,options:[
+{key:'A',val:'non-explicit',label:'Non-explicit only',sub:'SFW / suggestive'},
+{key:'B',val:'softcore',label:'Softcore',sub:'Tasteful nudity'},
+{key:'C',val:'explicit',label:'Explicit',sub:'Full adult content'}]}]},
+{id:'creator-goals',eyebrow:'Step 4 of 5 — Goals',heading:'What are you <em>working toward?</em>',hint:'Set your targets. Knowing your goals helps us point you at the right systems immediately.',fields:[
+{type:'opts',name:'incomeGoal',label:'Monthly income goal in the next 90 days',required:true,options:[
+{key:'A',val:'1k-3k',label:'$1,000 — $3,000 / month',sub:'Side income'},
+{key:'B',val:'3k-10k',label:'$3,000 — $10,000 / month',sub:'Replace a full-time income'},
+{key:'C',val:'10k-30k',label:'$10,000 — $30,000 / month',sub:'Serious business'},
+{key:'D',val:'30k-plus',label:'$30,000+ / month',sub:'Top 1% creator'}]},
+{type:'opts',name:'availability',label:'How many hours per week can you dedicate?',required:true,options:[
+{key:'A',val:'1-10h',label:'1 — 10 hours / week',sub:'Part time'},
+{key:'B',val:'10-20h',label:'10 — 20 hours / week',sub:'Side hustle to main'},
+{key:'C',val:'20-40h',label:'20 — 40 hours / week',sub:'Full time'},
+{key:'D',val:'40h+',label:'40+ hours / week',sub:'All in'}]},
+{type:'textarea',name:'motivation',label:'In your own words — why are you applying?',placeholder:'Tell us what made you decide to apply and what you\'re hoping to accomplish...',required:true,maxlen:500}]},
+{id:'creator-review',eyebrow:'Step 5 of 5 — Review & Submit',heading:'Review your <em>application</em>',hint:'Everything look right? Hit submit and our team will review your application personally.',fields:[{type:'review'}]}];
+const AGENCY_STEPS=[
+{id:'agency-vsl',eyebrow:'Step 1 of 5 — Framework Overview',heading:'Watch the <em class="gold-em">agency framework</em>',hint:'See how the Premium Fan Girls Coaching agency framework is structured, how to use it, and how to scale your operation.',fields:[{type:'vsl',path:'agency'}]},
+{id:'agency-experience',eyebrow:'Step 2 of 5 — Experience',heading:'Your <em class="gold-em">OFM experience</em>',hint:'Be straight with us. We work with everyone from brand new to seasoned operators.',fields:[
+{type:'opts',name:'yearsInOFM',label:'How long have you been in OFM?',required:true,gold:true,options:[
+{key:'A',val:'new',label:'Just starting out',sub:'Less than 6 months'},
+{key:'B',val:'1year',label:'6 months — 1 year',sub:'Some experience'},
+{key:'C',val:'1-3year',label:'1 — 3 years',sub:'Established operator'},
+{key:'D',val:'3year+',label:'3+ years',sub:'Industry veteran'}]},
+{type:'opts',name:'creatorCount',label:'How many creators are you currently managing?',required:true,gold:true,options:[
+{key:'A',val:'0',label:'0 creators',sub:'Pre-launch'},
+{key:'B',val:'1-3',label:'1 — 3 creators',sub:'Small roster'},
+{key:'C',val:'4-10',label:'4 — 10 creators',sub:'Growing agency'},
+{key:'D',val:'11-plus',label:'11+ creators',sub:'Established agency',
+conditional:{triggerSelf:true,blockId:'condLargeRoster',label:'→ Large roster detected',gold:true,fields:[
+{type:'opts',name:'largestCreatorRev',label:'What\'s your top creator\'s monthly revenue?',required:false,gold:true,options:[
+{key:'A',val:'under5k',label:'Under $5k / month'},
+{key:'B',val:'5k-20k',label:'$5k — $20k / month'},
+{key:'C',val:'20k-50k',label:'$20k — $50k / month'},
+{key:'D',val:'50k-plus',label:'$50k+ / month'}]}]}}]}]},
+{id:'agency-ops',eyebrow:'Step 3 of 5 — Operations',heading:'How does your <em class="gold-em">operation run?</em>',hint:'We want to understand your current setup so we can identify the highest-leverage improvements.',fields:[
+{type:'opts',name:'teamSize',label:'Current team size (including yourself)',required:true,gold:true,options:[
+{key:'A',val:'solo',label:'Solo',sub:'Just you'},
+{key:'B',val:'2-5',label:'2 — 5',sub:'Small team'},
+{key:'C',val:'6-15',label:'6 — 15',sub:'Mid-size team'},
+{key:'D',val:'15plus',label:'15+',sub:'Large operation'}]},
+{type:'chips',name:'systemsUsed',label:'Tools / systems you currently use',required:false,options:['Airtable','GoHighLevel','Notion','Slack','ClickUp','Google Sheets','Custom CRM','Mass DM Tool','AI Chatbot','None yet','Other']},
+{type:'opts',name:'biggestOpsChallenge',label:'Biggest operational challenge right now',required:true,gold:true,options:[
+{key:'A',val:'recruiting',label:'Finding and recruiting quality creators'},
+{key:'B',val:'retention',label:'Creator retention and churn'},
+{key:'C',val:'chatters',label:'Managing and training chatters'},
+{key:'D',val:'systems',label:'Building repeatable systems and SOPs'},
+{key:'E',val:'scaling',label:'Knowing how to scale beyond current level'}]}]},
+{id:'agency-revenue',eyebrow:'Step 4 of 5 — Revenue & Scale',heading:'Revenue and <em class="gold-em">growth goals</em>',hint:'Honest numbers help us understand where you are and where you want to go.',fields:[
+{type:'opts',name:'agencyRevenue',label:'Total agency revenue per month right now',required:true,gold:true,options:[
+{key:'A',val:'0',label:'$0',sub:'Pre-revenue'},
+{key:'B',val:'1k-10k',label:'$1,000 — $10,000',sub:'Early stage'},
+{key:'C',val:'10k-50k',label:'$10,000 — $50,000',sub:'Growing agency'},
+{key:'D',val:'50k-150k',label:'$50,000 — $150,000',sub:'Established operator'},
+{key:'E',val:'150k-plus',label:'$150,000+',sub:'Top-tier agency',
+conditional:{triggerSelf:true,blockId:'condHighRev',label:'→ High-revenue agency detected',gold:true,fields:[
+{type:'text',name:'highRevNote',label:'What\'s your primary bottleneck at this level?',placeholder:'e.g. finding quality creators, scaling chatters...',required:false}]}}]},
+{type:'opts',name:'agencyGoal90',label:'Where do you want to be in 90 days?',required:true,gold:true,options:[
+{key:'A',val:'launch',label:'Launch my agency from scratch'},
+{key:'B',val:'10k',label:'Hit $10k/month agency revenue'},
+{key:'C',val:'50k',label:'Scale to $50k/month'},
+{key:'D',val:'100k-plus',label:'$100k+ and beyond'}]},
+{type:'textarea',name:'agencyMotivation',label:'Why are you applying now?',placeholder:'What made you decide to apply at this point, and what do you need most right now?',required:true,maxlen:500}]},
+{id:'agency-review',eyebrow:'Step 5 of 5 — Review & Submit',heading:'Review your <em class="gold-em">application</em>',hint:'Everything look right? Our team reviews every agency application personally within 48 hours.',fields:[{type:'review'}]}];
+const screenEntry=document.getElementById('screenEntry'),screenFunnel=document.getElementById('screenFunnel'),screenSuccess=document.getElementById('screenSuccess'),stepWrap=document.getElementById('stepWrap'),progressFill=document.getElementById('progressFill'),pathBadge=document.getElementById('pathBadge'),stepCounter=document.getElementById('stepCounter'),stepNumDisplay=document.getElementById('stepNumDisplay'),stepTotalDisp=document.getElementById('stepTotalDisplay'),headerDots=document.getElementById('headerDots'),btnCreator=document.getElementById('btnCreator'),btnAgency=document.getElementById('btnAgency'),btnRestart=document.getElementById('btnRestart');
+btnCreator.addEventListener('click',()=>startFunnel('creator'));
+btnAgency.addEventListener('click',()=>startFunnel('agency'));
+btnRestart.addEventListener('click',()=>{state.path=null;state.currentStep=0;state.answers={};showScreen('entry');updateHeader();});
+function showScreen(name){screenEntry.classList.remove('visible');screenFunnel.classList.remove('visible');screenSuccess.classList.remove('visible');if(name==='entry')screenEntry.classList.add('visible');if(name==='funnel')screenFunnel.classList.add('visible');if(name==='success'){screenSuccess.style.display='block';screenSuccess.classList.add('visible');}}
+function startFunnel(path){state.path=path;state.currentStep=0;state.answers={};updateHeader();showScreen('funnel');renderStep(0);}
+function updateHeader(){const steps=getSteps();const total=steps.length;const current=state.currentStep;const isAgency=state.path==='agency';if(state.path){pathBadge.textContent=isAgency?'Agency':'Creator';pathBadge.className='path-badge visible'+(isAgency?' agency':'');stepCounter.classList.add('visible');stepNumDisplay.textContent=current+1;stepTotalDisp.textContent=total;}else{pathBadge.className='path-badge';stepCounter.classList.remove('visible');}if(state.path){const pct=((current)/total)*100;progressFill.style.width=pct+'%';progressFill.className='progress-fill'+(isAgency?' gold':'');}else{progressFill.style.width='0%';}headerDots.innerHTML='';if(state.path){for(let i=0;i<total;i++){const d=document.createElement('span');const cls=isAgency?' gold':'';d.className='sdot'+cls+(i<current?' done':'')+(i===current?' active':'');headerDots.appendChild(d);}}}
+function getSteps(){return state.path==='agency'?AGENCY_STEPS:CREATOR_STEPS;}
+function renderStep(index,direction){const steps=getSteps();const step=steps[index];const isAgency=state.path==='agency';state.currentStep=index;updateHeader();const html=buildStepHTML(step,index,steps.length,isAgency);const existing=stepWrap.querySelector('.funnel-step.active');if(existing){existing.classList.add('exit');setTimeout(()=>{stepWrap.innerHTML='';injectStep(html,step,index,steps.length,isAgency);},200);}else{stepWrap.innerHTML='';injectStep(html,step,index,steps.length,isAgency);}}
+function injectStep(html,step,index,total,isAgency){stepWrap.innerHTML=html;const el=stepWrap.querySelector('.funnel-step');if(el)el.classList.add('active');const isVSLStep=step.fields.length>0&&step.fields[0].type==='vsl';document.querySelector('.container').style.maxWidth=isVSLStep?'740px':'620px';restoreAnswers(step);wireStep(step,index,total,isAgency);window.scrollTo({top:0,behavior:'smooth'});}
+function buildStepHTML(step,index,total,isAgency){const eyebrowClass=isAgency?'step-eyebrow gold':'step-eyebrow';const isVSL=step.fields.length>0&&step.fields[0].type==='vsl';let html=`<div class="funnel-step" data-step="${index}"><span class="${eyebrowClass}">${step.eyebrow}</span><h2 class="step-heading">${step.heading}</h2><p class="step-hint">${step.hint}</p>`;step.fields.forEach(f=>{html+=buildFieldHTML(f,isAgency);});html+=`<div class="nav-row">`;if(index===0){html+=`<button class="btn-back" id="btnBackEntry" type="button"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>Change path</button>`;}else{html+=`<button class="btn-back" id="btnBack" type="button"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>Back</button>`;}const isLast=index===total-1;const btnClass=isAgency?'btn-next gold-btn':'btn-next';const btnLabel=isLast?'Submit Application':'Continue';const disabledAttr=isVSL?'':'disabled';html+=`<button class="${btnClass}" id="btnNext" type="button" ${disabledAttr}>${btnLabel}<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>`;return html;}
+function buildAgencyReviewsHTML(){
+  const reviews=[
+    {i:'RK',n:'Riley Kirchoff',t:'Strategy Call',q:'Just hopped off the call — absolutely epic. It put me in the right direction. We went in depth on various subjects, came up with a content game plan with examples, and determined the best strategy for my model. Overall it was 10,000% worth the small fee. He certainly overdelivered like the killer he is.'},
+    {i:'D',n:'Daffy',t:'Coaching',q:"I'm not usually a guy who vouches, but I want to highly vouch for @PrettyBoyFloyd7. I've had calls with all the coaches and booked twice with him. He has helped me niche my model and so many more things. This guy is a 10/10 and more than just a coach. He helped me from the first call of making 100s to thousands. A genuine goat who knows what he is doing."},
+    {i:'JL',n:'Jacob Lee',t:'Coaching Call',q:'Just had a mint early morning consult with @PrettyBoyFloyd7. Cleared up a lot and helped me develop a direct focus and action plan going forward from today. Thanks bro.'},
+    {i:'M',n:'Mitch',t:'1-on-1 Call',q:'Recently I had a call with @PrettyBoyFloyd7 and I was really happy with it. Although I have friends in the space that are very successful, I was more than happy to invest time and money into a call with Floyd just to get another perspective. Floyd is a really good guy and I would recommend him to every single person who is just looking to bounce back and forth ideas and get clarity.'},
+    {i:'I',n:'ING',t:'Results',q:'Just wanna say a big thank you to @PrettyBoyFloyd7. Was struggling to break through the 70k barrier, booked a call, threw some ideas around and took them on board. The results speak for themselves. Not posting to gloat, just an appreciation post.'},
+    {i:'Z',n:'Z',t:'Agency Owner',q:'Multiple 7-figure revenue chatting agency turned OFM recently, learning from the best here! Shoutout to @PrettyBoyFloyd7. Been very helpful and fast with responses, would definitely recommend booking a call with him.'},
+    {i:'GP',n:'Grecia',t:'Strategy Call',q:'Hello Guys! I had another amazing call with @PrettyBoyFloyd7. He is a really amazing person open to help you in all possible ways. Every call with him is an opportunity to try different things and solutions to whatever you are facing. He is a very good strategist, always updated on new things. If at any time you cannot see the horizon, call him! Thank you PBF.'},
+    {i:'F',n:'Francis',t:'Instagram Strategy',q:'Just finished a call with @PrettyBoyFloyd7. Ridiculously valuable. Would highly recommend scheduling one if you are running an Instagram account. Almost every single thing we touched on was information I consider critical and would be harmful to not know. And we are most definitely not beginners.'},
+    {i:'OJ',n:'Orfeas J.M.',t:'Industry Insights',q:'I had a call today with @PrettyBoyFloyd7. He was very friendly and helpful as always, shared extremely valuable information on IG and other aspects of the industry, and kept me up to date on changes that are happening. He gave me a much better vision on how I should move and what I should implement in my business. I am really grateful for the knowledge and guidance I got!'},
+    {i:'S',n:'Soni',t:'Beginner Strategy',q:'Hopped on a call with @PrettyBoyFloyd7. Would recommend 100% for beginners to get insights on their model relationships and strategies. Totally worth it! So much value, definitely one of the best investments.'},
+    {i:'M',n:'Man',t:'Coaching Call',q:'Had a call today with @PrettyBoyFloyd7 and the tips and work he put in for this call — words cannot explain. Great guy and great coach. 100% would talk to him again. Thank you.'},
+    {i:'VA',n:'Vancity Agency',t:'Agency Strategy',q:'Had a call with @PrettyBoyFloyd7 a couple days ago for game planning and content strategy for our new creator. This guy does not miss! He hooked up invaluable information and resources. After doing a model review he suggested great niche and content ideas. The insights he provided only come with experience. Highly recommended.'},
+    {i:'O',n:'OnlyTalent',t:'Agency Growth',q:'Yesterday I had a call with @PrettyBoyFloyd7. He was very insightful on many beginner questions I had like managing my models, recruitment strategies and traffic. He even reviewed the content on the account I am managing. I now have a solid game plan for the coming weeks. Highly recommend.'},
+    {i:'R',n:'RS',t:'IG Clarity',q:'I just had a call with PBF. He sent me all the info I needed and more and solved every question or concern I had. IG was overwhelming to me but now I feel excited about it and I have a clear and detailed plan to follow. Thanks @PrettyBoyFloyd7.'},
+    {i:'O',n:'Orson',t:'Action Plan',q:'Just had a mint early morning consult with @PrettyBoyFloyd7. Cleared up a lot and helped me develop a direct focus and action plan going forward from today. Thanks bro.'},
+    {i:'SR',n:'Shaun Roberts',t:'Knowledge Call',q:'Had a great conversation with @PrettyBoyFloyd7. Super knowledgeable and highly skilled. Would recommend connecting with him if you are wanting to advance your knowledge in the space.'},
+    {i:'E',n:'Evan',t:'Strategy',q:'Just had a call with @PrettyBoyFloyd7. Would highly recommend if you are stuck or need some suggestions. I am super keen to try his new ideas and looking forward to the results. Thanks again bro.'},
+    {i:'CK',n:'cuddly models',t:'Model Growth',q:'Just booked a call with @PrettyBoyFloyd7. Literally answered all my problems and gave me great ideas to boost my models. You should try and book a call if you are feeling stuck or lost on what to do next. I did not even notice the hour was already up.'},
+    {i:'M',n:'Matthew',t:'Startup Coaching',q:'Had a call with @PrettyBoyFloyd7 tonight. For anyone starting up looking for solid info I would 100% recommend jumping on a call with him. Answered every question and more. He really cares about how you plan to go about things. Well worth it!'},
+    {i:'T',n:'TrulySami',t:'Group Call',q:'My first ever group call I joined and it was just awesome. Thanks PBF! I will be checking out all the other recordings and joining future calls because I have been missing out.'},
+    {i:'JS',n:'J. Saints&Sinners',t:'Clarity Call',q:'Just had a call with @PrettyBoyFloyd7. Honestly, I wish I did it sooner. Got a lot of stuff clear that I have been struggling with for a couple months and tons of ideas to try.'},
+    {i:'S',n:'Sk',t:'Game Plan',q:'Had a call with PBF! This guy is crushing it. Really clear, helpful, and gave me great handouts. Love the way he put together my game plan! @PrettyBoyFloyd7 is the man!'},
+    {i:'R',n:'Rob',t:'Agency IG',q:'Had a great call with @PrettyBoyFloyd7 on setting up an agency IG. He gave me some actionable items to work on with my IG and ideas for outreach. Much appreciated.'},
+    {i:'A',n:'Alice',t:'IG Growth',q:'Just had a call with @PrettyBoyFloyd7 about IG. It was super helpful and he answered all the questions I had in mind. Thank you so much, highly recommend.'}
+  ];
+  const star='<svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84L18 6.97l-4 3.9.94 5.5L10 13.77l-4.94 2.6.94-5.5-4-3.9 5.61-.13z"/></svg>';
+  const stars=star.repeat(5);
+  let cards=reviews.map(r=>`<div class="rev-card"><div class="rev-card-top"><div class="rev-avatar" aria-hidden="true">${r.i}</div><div class="rev-meta"><span class="rev-username">${r.n}</span><span class="rev-tag">${r.t}</span></div><div class="rev-stars" aria-hidden="true">${stars}</div></div><p class="rev-text">&ldquo;${r.q}&rdquo;</p></div>`).join('');
+  return `<div class="agency-reviews-section"><div class="reviews-header"><span class="reviews-eyebrow"><span class="rev-eyebrow-dot" aria-hidden="true"></span>Results &amp; Reviews</span><h2 class="reviews-headline">What people are saying</h2><p class="reviews-subhead">Real feedback from creators and agency owners who went through the coaching, calls, and framework.</p><div class="reviews-count-bar"><span class="rcb-item"><strong>24+</strong> Verified reviews</span><span class="rcb-sep" aria-hidden="true"></span><span class="rcb-item"><strong>5.0</strong> <span class="rcb-stars" aria-hidden="true">★★★★★</span></span><span class="rcb-sep" aria-hidden="true"></span><span class="rcb-item"><strong>100%</strong> Recommend booking</span></div></div><div class="rev-grid" role="list">${cards}</div></div>`;
+}
+function buildFieldHTML(f,isAgency){
+  if(f.type==='row')return `<div class="fg-row">${f.children.map(c=>buildFieldHTML(c,isAgency)).join('')}</div>`;
+  if(f.type==='review')return buildReviewHTML();
+  let html='';
+  switch(f.type){
+    case 'text':case 'email':case 'tel':
+      html=`<div class="fg${f.width==='half'?' half':''}"><label class="lbl" for="${f.name}">${f.label}${f.required?'<span>*</span>':''}</label><input class="inp" type="${f.type||'text'}" id="${f.name}" name="${f.name}" placeholder="${f.placeholder||''}" ${f.required?'required':''} autocomplete="off"/><span class="err-msg" id="err-${f.name}">This field is required</span></div>`;break;
+    case 'prefixText':
+      html=`<div class="fg"><label class="lbl" for="${f.name}">${f.label}${f.required?'<span>*</span>':''}</label><div class="inp-pfx-wrap"><span class="inp-pfx">${f.prefix}</span><input class="inp" type="text" id="${f.name}" name="${f.name}" placeholder="${f.placeholder||''}" ${f.required?'required':''} autocomplete="off"/></div></div>`;break;
+    case 'select':
+      html=`<div class="fg"><label class="lbl" for="${f.name}">${f.label}${f.required?'<span>*</span>':''}</label><select class="sel" id="${f.name}" name="${f.name}" ${f.required?'required':''}><option value="">Select an option...</option>${f.options.map(o=>`<option value="${o.val||o}">${o.label||o}</option>`).join('')}</select></div>`;break;
+    case 'chips':
+      html=`<div class="fg"><span class="lbl">${f.label}${f.required?'<span>*</span>':''}</span><div class="chips" id="chips-${f.name}">${f.options.map((o,i)=>`<button class="chip${isAgency?' gold-chip':''}" type="button" data-value="${o}" data-field="${f.name}">${o}</button>`).join('')}</div></div>`;break;
+    case 'opts':
+      html=`<div class="fg"><span class="lbl">${f.label}${f.required?'<span>*</span>':''}</span><div class="opt-list" id="opts-${f.name}">${f.options.map(o=>{const goldClass=(f.gold||isAgency)?' gold-opt':'';return `<button class="opt-row${goldClass}" type="button" data-value="${o.val}" data-field="${f.name}"><span class="opt-key">${o.key}</span><span class="opt-label">${o.label}${o.sub?`<span class="opt-sub">${o.sub}</span>`:''}</span><span class="opt-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></button>${o.conditional?buildConditionalHTML(o.conditional,f.gold||isAgency):''}`;}).join('')}</div></div>`;
+      if(f.conditional){html+=buildConditionalHTML(f.conditional,isAgency);}break;
+    case 'textarea':
+      html=`<div class="fg"><label class="lbl" for="${f.name}">${f.label}${f.required?'<span>*</span>':''}</label><textarea class="ta" id="${f.name}" name="${f.name}" placeholder="${f.placeholder||''}" maxlength="${f.maxlen||500}" ${f.required?'required':''}></textarea><div class="inp-meta"><span id="cc-${f.name}">0</span> / ${f.maxlen||500}</div></div>`;break;
+    case 'vsl':{
+      const isGold=f.path==='agency';
+      const agencyReviewsHTML=isGold?buildAgencyReviewsHTML():'';
+      const accentBorder=isGold?'rgba(224,96,160,0.55)':'rgba(255,79,179,0.55)';
+      const accentGlow=isGold?'rgba(224,96,160,0.25)':'rgba(255,79,179,0.25)';
+      const accentGlow2=isGold?'rgba(224,96,160,0.08)':'rgba(255,79,179,0.08)';
+      html=`<div class="vsl-section"><div class="vsl-outer" style="--vsl-border:${accentBorder};--vsl-glow:${accentGlow};--vsl-glow2:${accentGlow2}"><div class="vsl-corner vsl-corner-tl"></div><div class="vsl-corner vsl-corner-tr"></div><div class="vsl-corner vsl-corner-bl"></div><div class="vsl-corner vsl-corner-br"></div><div class="vsl-frame"><div class="vsl-placeholder" role="img" aria-label="Video placeholder"><div class="vsl-play-ring"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="5,3 19,12 5,21" fill="currentColor"/></svg></div><p class="vsl-placeholder-label">Framework Breakdown Video</p><p class="vsl-placeholder-sub">Replace this block with your YouTube, Vimeo, or Loom embed</p></div></div><div class="vsl-scanline" aria-hidden="true"></div></div><div class="vsl-trust-bar"><span class="vsl-trust-item"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Private &amp; Confidential</span><span class="vsl-trust-divider" aria-hidden="true"></span><span class="vsl-trust-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Watch at your own pace</span><span class="vsl-trust-divider" aria-hidden="true"></span><span class="vsl-trust-item"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Limited spots available</span></div><div class="testi-header"><span class="testi-eyebrow">Real Results</span><h3 class="testi-heading">Hear it from <em>inside the program</em></h3><p class="testi-sub">Watch what creators and agency owners are saying after going through the framework.</p></div><div class="testi-grid"><div class="testi-card" style="--tc-border:${accentBorder};--tc-glow:${accentGlow2}"><div class="testi-frame"><video src="0423.mp4" muted loop playsinline preload="metadata" disablepictureinpicture disableremoteplayback controlslist="nodownload noplaybackrate nofullscreen noremoteplayback" oncontextmenu="return false;" onmouseenter="if(this.parentElement.dataset.locked!=='1')this.play()" onmouseleave="if(this.parentElement.dataset.locked!=='1'){this.pause();this.currentTime=0;}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;cursor:pointer;"></video><button class="vid-play-btn" type="button" aria-label="Play with sound" onclick="pfgLockVideo(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="5,3 19,12 5,21"/></svg></button></div><div class="testi-meta"><span class="testi-num">01</span><div class="testi-copy"><p class="testi-title">Agency owner result</p><p class="testi-caption">From zero to consistent monthly revenue using the framework.</p></div></div></div><div class="testi-card" style="--tc-border:${accentBorder};--tc-glow:${accentGlow2}"><div class="testi-frame"><div class="testi-placeholder"><div class="testi-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21" fill="currentColor"/></svg></div></div></div><div class="testi-meta"><span class="testi-num">02</span><div class="testi-copy"><p class="testi-title">Client experience</p><p class="testi-caption">What it actually felt like going through the coaching process.</p></div></div></div><div class="testi-card" style="--tc-border:${accentBorder};--tc-glow:${accentGlow2}"><div class="testi-frame"><div class="testi-placeholder"><div class="testi-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21" fill="currentColor"/></svg></div></div></div><div class="testi-meta"><span class="testi-num">03</span><div class="testi-copy"><p class="testi-title">Operator feedback</p><p class="testi-caption">Scaling from a solo setup to a full team-operated agency.</p></div></div></div></div>${agencyReviewsHTML}</div>`;
+      break;
+    }
+  }
+  return html;
+}
+function buildConditionalHTML(cond,isAgency){const goldClass=(cond.gold||isAgency)?'gold':'';const dotClass=goldClass?'cond-dot gold':'cond-dot';let inner='';cond.fields.forEach(cf=>{inner+=buildFieldHTML(cf,isAgency);});return `<div class="conditional-block" id="${cond.blockId}"><div class="conditional-label ${goldClass}"><span class="${dotClass}"></span>${cond.label}</div>${inner}</div>`;}
+function buildReviewHTML(){const steps=getSteps();const isAgency=state.path==='agency';let sectionsHTML='';steps.forEach((step,si)=>{if(step.fields[0]&&step.fields[0].type==='review')return;let rowsHTML='';const allFields=flattenFields(step.fields);allFields.forEach(f=>{if(f.type==='review')return;const val=state.answers[f.name];if(!val)return;const displayVal=Array.isArray(val)?val.join(', '):val;rowsHTML+=`<div class="review-field"><div class="review-key">${f.label||f.name}</div><div class="review-val">${displayVal||'—'}</div></div>`;});if(!rowsHTML)return;const stepLabel=step.eyebrow.split('—')[1]?.trim()||step.eyebrow;sectionsHTML+=`<div class="review-section"><div class="review-section-title">${stepLabel}<span class="review-edit-btn" data-goto="${si}">Edit</span></div><div class="review-grid">${rowsHTML}</div></div>`;});return `<div class="review-card">${sectionsHTML||'<div class="review-section"><p style="color:var(--text2);font-size:.85rem">Fill in your details in the previous steps.</p></div>'}</div>`;}
+function flattenFields(fields){let out=[];fields.forEach(f=>{if(f.type==='row')out=out.concat(flattenFields(f.children));else{out.push(f);if(f.conditional)out=out.concat(flattenFields(f.conditional.fields));if(f.options){f.options.forEach(o=>{if(o.conditional)out=out.concat(flattenFields(o.conditional.fields));});}}});return out;}
+function wireStep(step,index,total,isAgency){const btnNext=document.getElementById('btnNext');const btnBack=document.getElementById('btnBack');const btnBackEntry=document.getElementById('btnBackEntry');if(btnBack){btnBack.addEventListener('click',()=>{saveCurrentAnswers(step);renderStep(index-1);});}if(btnBackEntry){btnBackEntry.addEventListener('click',()=>{showScreen('entry');updateHeader();});}if(btnNext){btnNext.addEventListener('click',()=>{if(!validateStep(step))return;saveCurrentAnswers(step);if(index===total-1){submitApplication();}else{renderStep(index+1);}});}document.querySelectorAll('.review-edit-btn').forEach(btn=>{btn.addEventListener('click',()=>{const goto=parseInt(btn.dataset.goto,10);renderStep(goto);});});document.querySelectorAll('.chip').forEach(chip=>{chip.addEventListener('click',()=>{chip.classList.toggle('selected');validateStep(step,true);});});document.querySelectorAll('.opt-row').forEach(btn=>{btn.addEventListener('click',()=>{const field=btn.dataset.field;document.querySelectorAll(`.opt-row[data-field="${field}"]`).forEach(b=>{b.classList.remove('selected');b.setAttribute('aria-pressed','false');});btn.classList.add('selected');btn.setAttribute('aria-pressed','true');handleConditionals(step,field,btn.dataset.value);validateStep(step,true);const isReviewStep=step.fields.some(f=>f.type==='review');if(!isReviewStep&&index<total-1){const allOptFields=document.querySelectorAll(`.opt-row[data-field="${field}"]`);if(allOptFields.length>0){setTimeout(()=>{if(btnNext&&!btnNext.disabled){const allGroups=new Set([...document.querySelectorAll('.opt-row')].map(b=>b.dataset.field));if(allGroups.size===1)btnNext.click();}},380);}}});});document.querySelectorAll('.inp, .ta, .sel').forEach(el=>{el.addEventListener('input',()=>validateStep(step,true));el.addEventListener('change',()=>validateStep(step,true));});document.querySelectorAll('.ta').forEach(ta=>{const cc=document.getElementById('cc-'+ta.name);if(cc)ta.addEventListener('input',()=>{cc.textContent=ta.value.length;});});validateStep(step,true);}
+function handleConditionals(step,fieldName,value){step.fields.forEach(f=>{if(f.conditional&&f.name===fieldName){const block=document.getElementById(f.conditional.blockId);if(block){const show=f.conditional.triggerVals&&f.conditional.triggerVals.includes(value);block.classList.toggle('show',show);}}if(f.options){f.options.forEach(o=>{if(o.conditional&&o.conditional.triggerSelf&&f.name===fieldName){const block=document.getElementById(o.conditional.blockId);if(block){const show=value===o.val;block.classList.toggle('show',show);}}});}if(f.type==='row'){f.children.forEach(cf=>{if(cf.conditional&&cf.name===fieldName){const block=document.getElementById(cf.conditional.blockId);if(block){const show=cf.conditional.triggerVals&&cf.conditional.triggerVals.includes(value);block.classList.toggle('show',show);}}});}});}
+function restoreAnswers(step){const allFields=flattenFields(step.fields);allFields.forEach(f=>{const saved=state.answers[f.name];if(!saved)return;if(f.type==='chips'){const vals=Array.isArray(saved)?saved:[saved];document.querySelectorAll(`.chip[data-field="${f.name}"]`).forEach(chip=>{if(vals.includes(chip.dataset.value))chip.classList.add('selected');});}else if(f.type==='opts'){const btn=document.querySelector(`.opt-row[data-field="${f.name}"][data-value="${saved}"]`);if(btn){btn.classList.add('selected');handleConditionals(step,f.name,saved);}}else{const el=document.getElementById(f.name);if(el)el.value=saved;}});allFields.forEach(f=>{if(f.type==='opts'&&f.options){f.options.forEach(o=>{if(o.conditional&&o.conditional.triggerSelf){const saved=state.answers[f.name];if(saved===o.val){const block=document.getElementById(o.conditional.blockId);if(block)block.classList.add('show');}}});}if(f.conditional&&f.conditional.triggerVals){const saved=state.answers[f.name];if(saved&&f.conditional.triggerVals.includes(saved)){const block=document.getElementById(f.conditional.blockId);if(block)block.classList.add('show');}}});allFields.forEach(f=>{if(f.type==='textarea'){const el=document.getElementById(f.name);const cc=document.getElementById('cc-'+f.name);if(el&&cc)cc.textContent=el.value.length;}});}
+function saveCurrentAnswers(step){const allFields=flattenFields(step.fields);allFields.forEach(f=>{if(f.type==='chips'){const selected=[...document.querySelectorAll(`.chip[data-field="${f.name}"].selected`)].map(c=>c.dataset.value);if(selected.length)state.answers[f.name]=selected;}else if(f.type==='opts'){const sel=document.querySelector(`.opt-row[data-field="${f.name}"].selected`);if(sel)state.answers[f.name]=sel.dataset.value;}else if(f.type==='review'){}else{const el=document.getElementById(f.name);if(el&&el.value.trim())state.answers[f.name]=el.value.trim();}});}
+function validateStep(step,silent){const btnNext=document.getElementById('btnNext');if(!btnNext)return true;if(step.fields.some(f=>f.type==='review')){btnNext.disabled=false;return true;}let valid=true;const allFields=flattenFields(step.fields);allFields.forEach(f=>{if(!f.required)return;if(f.type==='chips'){const selected=document.querySelectorAll(`.chip[data-field="${f.name}"].selected`);if(selected.length===0)valid=false;}else if(f.type==='opts'){const sel=document.querySelector(`.opt-row[data-field="${f.name}"].selected`);if(!sel)valid=false;}else if(f.type==='textarea'){const el=document.getElementById(f.name);if(!el||el.value.trim().length<10)valid=false;}else if(f.type==='email'){const el=document.getElementById(f.name);if(!el||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()))valid=false;}else{const el=document.getElementById(f.name);if(!el||el.value.trim()==='')valid=false;}});btnNext.disabled=!valid;return valid;}
+function submitApplication(){saveCurrentAnswers(getSteps()[state.currentStep]);const payload={path:state.path,submittedAt:new Date().toISOString(),answers:{...state.answers}};console.log('[Premium Fan Girls Coaching] Submission:',JSON.stringify(payload,null,2));progressFill.style.width='100%';updateHeader();showScreen('success');window.scrollTo({top:0,behavior:'smooth'});}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName!=='TEXTAREA'&&e.target.tagName!=='INPUT'){const btn=document.getElementById('btnNext');if(btn&&!btn.disabled)btn.click();}});
+showScreen('entry');updateHeader();
+</script>
+</body>
+</html>
